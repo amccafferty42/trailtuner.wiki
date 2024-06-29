@@ -1,19 +1,25 @@
-## Models:
-
 _Note: in hindsight, this project should have been written in Typescript_
 
-### Trail
+# Trails & Routes
 
-A trail is represented in [GeoJSON](https://geojson.org/) format with:
+At the highest level, this application takes in a `trail` and outputs a `route`. 
+
+A `trail` is a data structure representing an entire trail. Effectively, its a GPS file made up a series of coordinates. Each coordinate is like a node. Connecting nodes makes line, which is how a `LineString` GeoJSON feature can be visualized. A `Marker` feature is simply a single coordinate pair. A `LineString` feature with its associated `Marker` features (trailheads and campsites) are what compose a valid `trail` as a GeoJSON object.
+
+A `route` is the resulting output made by running a route generation algorithm on the inputting `trail`. Variables include input by the user, such as the number of days the route should take, or the number of miles each day should be traveled between two trailheads. A `route` can can also be represented as a GeoJSON object, the key difference when compared to the trail GeoJSON is that the only trailhead(s) included are the ones where the route begins and ends, a campsite for each planned night of the route, and a series of lines that represent each day of traveling. A `route` can be part of the `trail`, or the entirety. 
+
+# Trail
+
+A trail is represented in [GeoJSON](https://geojson.org/) format as:
 1. a valid `FeatureCollection`
 2. three (3) folders titled `Trail`, `Trailheads`, and `Campsites`
 3. `Trail` should include a single `LineString` feature composed of every coordinate from your GPS sampling.   _**This is easiest to do using [CalTopo](https://caltopo.com) and exporting to GeoJSON format**_
 4. `Trailheads` should include two or more `Marker` features that are entry points to the trail. Typically, these are defined by points on the trail that can be accessed via car or transportation. _**The coordinates of each trailhead must be on the trail**_
 5. `Campsites` should include one or more `Marker` feature for every valid overnight stay. This includes campsites, hostels, or even generic Town names to indicate there is lodging. _**The coordinates of each trailhead must be on the trail**_
 
-### Sample GeoJSON
+## Sample GeoJSON without elevation
 
-Here is a sample GeoJSON output directly from CalTopo: 
+Here is an "Example Trail" exported to GeoJSON directly from CalTopo: 
 
     {"features": [{
 
@@ -367,11 +373,15 @@ Here is a sample GeoJSON output directly from CalTopo:
 
     }], "type": "FeatureCollection"}
 
-Coordinates (latitude and longitude) are are decimal numbers in index [0] and [1] of `coordinates[]` respectively. Elevation is considered an input and must be pre-appended for the elevation chart and elevation details to load. Elevation is passed in as a decimal number in the [2]nd index of `coordinates[]` for all features.
+## Sample GeoJSON with elevation
+
+Coordinates (latitude and longitude) are decimal numbers in index [0] and [1] of `coordinates[]` respectively. Elevation is considered an input and must be pre-appended for the elevation chart and elevation details to be loaded. Elevation is passed in as a decimal number in the [2]nd index of `coordinates[]` for _all_ features.
 
 `coordinates: [lat, long, elev]` 
 
-I wrote a script to call the Google Maps Elevation API to retrieve elevation data for a set of GPS coordinates and append the elevation to the original GeoJSON input
+I wrote a script to call the Google Maps Elevation API to retrieve elevation data for a set of GPS coordinates and append the elevation to the original GeoJSON input. The setup process is still a bit of PITA. Elevations are actually stored in a standardized database that you can access via APIs, such as Google's. Most, if not all, mapping tools do not bother exporting elevation data, since mapping on a 2D map does not factor in elevation, this data can simply be retrieved after the lat/long coordinates are exported.
+
+Script to append elevation data to a GeoJSON file:
 
 https://github.com/amccafferty42/geojson-elevation
 
@@ -1011,7 +1021,6 @@ Here is the output after running the script on the original file
 
     }], "type": "FeatureCollection"}
 
-### Route
 
 
 TODO
