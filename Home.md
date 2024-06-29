@@ -1,0 +1,394 @@
+## Design information:
+
+* This is a vanilla Javascript, HTML, and CSS project
+* It is served from `index.html` and there are several `*.js` files
+* Currently, all trails are simply loaded into in an array. There is _no_ database or any other data services
+* Bootstrap 5 is used for styling along with a single `main.css` file
+* It uses a few additional libraries, namely Leaflet for the map view and chart.js for the elevation graph
+
+
+## Models:
+
+_Note: in hindsight, this project should have been written in Typescript_
+
+### Trail
+
+A trail is represented in [GeoJSON](https://geojson.org/) format with:
+1. a valid `FeatureCollection`
+2. three (3) folders titled `Trail`, `Trailheads`, and `Campsites`
+3. `Trail` should include a single `LineString` feature composed of every coordinate from your GPS sampling.   _**This is easiest to do using [CalTopo](https://caltopo.com) and exporting to GeoJSON format**_
+4. `Trailheads` should include two or more `Marker` features that are entry points to the trail. Typically, these are defined by points on the trail that can be accessed via car or transportation. _**The coordinates of each trailhead must be on the trail**_
+5. `Campsites` should include one or more `Marker` feature for every valid overnight stay. This includes campsites, hostels, or even generic Town names to indicate there is lodging. _**The coordinates of each trailhead must be on the trail**_
+
+### Sample GeoJSON
+
+
+  {
+
+"features": [
+
+    {
+
+      "geometry": null,
+
+      "id": "179b5ea4-95d9-44f4-ae94-c95d3be6285b",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "creator": "T71VU8",
+
+        "visible": true,
+
+        "title": "Campsites",
+
+        "class": "Folder",
+
+        "updated": 1719687343133,
+
+        "labelVisible": true
+
+      }
+
+    },
+
+    {
+
+      "geometry": null,
+
+      "id": "54336a47-d75b-4268-b626-9315f3e59261",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "creator": "T71VU8",
+
+        "visible": true,
+
+        "title": "Trail",
+
+        "class": "Folder",
+
+        "updated": 1719687343131,
+
+        "labelVisible": true
+
+      }
+
+    },
+
+    {
+
+      "geometry": null,
+
+      "id": "d2b4bbd1-7f79-4c7c-94c8-1c7afe609b1c",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "creator": "T71VU8",
+
+        "visible": true,
+
+        "title": "Trailheads",
+
+        "class": "Folder",
+
+        "updated": 1719687343134,
+
+        "labelVisible": true
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          -80.0472,
+
+          40.45939,
+
+          0,
+
+          0
+
+        ],
+
+        "type": "Point"
+
+      },
+
+      "id": "1c89f93f-4868-42ca-8dcb-6705ada55723",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "marker-symbol": "point",
+
+        "creator": "T71VU8",
+
+        "marker-color": "FF0000",
+
+        "description": "",
+
+        "title": "Example Trailhead 1",
+
+        "marker-size": "1",
+
+        "class": "Marker",
+
+        "updated": 1719687375869,
+
+        "folderId": "d2b4bbd1-7f79-4c7c-94c8-1c7afe609b1c",
+
+        "marker-rotation": null
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          -80.02829,
+
+          40.44469,
+
+          0,
+
+          0
+
+        ],
+
+        "type": "Point"
+
+      },
+
+      "id": "e3cac00f-512c-4405-8ec9-7d41d9b972f9",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "marker-symbol": "point",
+
+        "creator": "T71VU8",
+
+        "marker-color": "FF0000",
+
+        "description": "",
+
+        "title": "Example Trailhead 2",
+
+        "marker-size": "1",
+
+        "class": "Marker",
+
+        "updated": 1719687402030,
+
+        "folderId": "d2b4bbd1-7f79-4c7c-94c8-1c7afe609b1c",
+
+        "marker-rotation": null
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          -80.03877,
+
+          40.45239,
+
+          0,
+
+          0
+
+        ],
+
+        "type": "Point"
+
+      },
+
+      "id": "6cce7628-1b4b-4b5d-8885-c89802038f27",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "marker-symbol": "point",
+
+        "creator": "T71VU8",
+
+        "marker-color": "FF0000",
+
+        "description": "",
+
+        "title": "Example Campsite 1",
+
+        "marker-size": "1",
+
+        "class": "Marker",
+
+        "updated": 1719687426331,
+
+        "folderId": "179b5ea4-95d9-44f4-ae94-c95d3be6285b",
+
+        "marker-rotation": null
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          [
+
+            -80.04720211029054,
+
+            40.45938893995144
+
+          ],
+
+          [
+
+            -80.04714648102338,
+
+            40.459415777229786
+
+          ],
+
+          [
+
+            -80.04715,
+
+            40.45942
+
+          ],
+
+          [
+
+            -80.04715,
+
+            40.45942
+
+          ],
+
+          [
+
+            -80.04728,
+
+            40.45951
+
+          ],
+
+          [
+
+            -80.04728,
+
+            40.45951
+
+          ],
+
+          [
+
+            -80.04726,
+
+            40.45957
+
+          ],
+
+          [
+
+            -80.04724523173721,
+
+            40.45959123140731
+
+          ],
+
+          [
+
+            -80.04724523173721,
+
+            40.45959123140731
+
+          ],
+
+          [
+
+            -80.04648779794623,
+
+            40.45901446999575
+
+          ],
+
+        ],
+
+        "type": "LineString"
+
+      },
+
+      "id": "6bf55fa5-b0db-4122-9b26-13556a6114db",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "stroke-opacity": 1,
+
+        "creator": "T71VU8",
+
+        "pattern": "solid",
+
+        "description": "",
+
+        "stroke-width": 2,
+
+        "title": "Example Trail",
+
+        "fill": "#FF0000",
+
+        "stroke": "#FF0000",
+
+        "class": "Shape",
+
+        "updated": 1719687382578,
+
+        "folderId": "54336a47-d75b-4268-b626-9315f3e59261"
+
+      }
+
+    }
+
+  ],
+
+  "type": "FeatureCollection"
+
+}
+
+
+Elevation is considered an input and must be pre-appended for the elevation chart and elevation details to load. Elevation is passed in using 
+`coordinates: [lat, long, elev]` for all features
+
+### Route
+
+TODO
