@@ -15,9 +15,9 @@ A `route` is the resulting output made by running a route generation algorithm o
 A trail is represented in GeoJSON format as:
 1. a valid `FeatureCollection`
 2. three (3) folders titled `Trail`, `Trailheads`, and `Campsites`
-3. `Trail` should include a single `LineString` feature composed of every coordinate from your GPS sampling.   _**This is easiest to do using CalTopo and exporting to GeoJSON format**_
-4. `Trailheads` should include two or more `Marker` features that are entry points to the trail. Typically, these are defined by points on the trail that can be accessed via car or transportation. _**The coordinates of each trailhead must be on the trail**_
-5. `Campsites` should include one or more `Marker` feature for every valid overnight stay. This includes campsites, hostels, or even generic Town names to indicate there is lodging. _**The coordinates of each trailhead must be on the trail**_
+3. `Trail` will include a `LineString` feature composed of every coordinate of the `Full Trail`, as well as, individual `LineString`s for each day of traveling.
+4. `Trailheads` will include  one or two `Marker` features as the start and end of the route.
+5. `Campsites` will include zero or more `Marker` feature for each overnight stay along the route.
 
 ## Sample GeoJSON without elevation
 
@@ -1026,3 +1026,9 @@ Here is the output after running the script on the original file
 ## Loading the trail
 
 The application provides a list of trails for the user to choose. A trail can be added one-time by clicking `change trail`, then uploading the GeoJSON to the application. Pre-existing trails are stored in an array `trails[]` and are available to select in the drop down list.
+
+# Route
+
+A route is represented in GeoJSON format as:
+1. a valid `FeatureCollection`
+2. three (3) folders titled `Trail`, `Trailheads`, and `Campsites`
