@@ -13,11 +13,11 @@ A `route` is the resulting output made by running a route generation algorithm o
 # Trail
 
 A trail is represented in GeoJSON format as:
-1. a valid `FeatureCollection`
-2. three (3) folders titled `Trail`, `Trailheads`, and `Campsites`
-3. `Trail` will include a `LineString` feature composed of every coordinate of the `Full Trail`, as well as, individual `LineString`s for each day of traveling.
-4. `Trailheads` will include  one or two `Marker` features as the start and end of the route.
-5. `Campsites` will include zero or more `Marker` feature for each overnight stay along the route.
+1. `FeatureCollection` including:
+2. `Trail`, `Trailheads`, and `Campsites` folders
+3. `Trail` must include a single `LineString` feature composed of all the coordinates of the trail. _Note: this is easiest to create using CalTopo and exporting as a GeoJSON_
+4. `Trailheads` must include two or more `Marker` features to serve as the start and end of the route. The coordinates of each `Marker` must be on trail.
+5. `Campsites` must include one or more `Marker` feature for each overnight stay along the route. The coordinates of each `Marker` must be on trail.
 
 ## Sample GeoJSON without elevation
 
@@ -1032,3 +1032,6 @@ The application provides a list of trails for the user to choose. A trail can be
 A route is represented in GeoJSON format as:
 1. a valid `FeatureCollection`
 2. three (3) folders titled `Trail`, `Trailheads`, and `Campsites`
+3. `Trail` will include a `LineString` feature composed of every coordinate of the `Full Trail`, as well as, individual `LineString`s for each day of traveling.
+4. `Trailheads` will include  one or two `Marker` features as the start and end of the route.
+5. `Campsites` will include zero or more `Marker` feature for each overnight stay along the route.
