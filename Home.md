@@ -380,6 +380,10 @@ Coordinates (latitude and longitude) are are decimal numbers in index [0] and [1
 
 `coordinates: [lat, long, elev]` 
 
+I wrote a script to call the Google Maps Elevation API to retrieve elevation data for a set of GPS coordinates and append the elevation to the original GeoJSON input
+
+https://github.com/amccafferty42/geojson-elevation
+
 ### Route
 
 TODO
