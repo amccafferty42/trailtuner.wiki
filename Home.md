@@ -22,12 +22,9 @@ A trail is represented in [GeoJSON](https://geojson.org/) format with:
 
 ### Sample GeoJSON
 
+Here is a sample GeoJSON output directly from CalTopo: 
 
-  {
-
-"features": [
-
-    {
+    {"features": [{
 
       "geometry": null,
 
@@ -377,17 +374,11 @@ A trail is represented in [GeoJSON](https://geojson.org/) format with:
 
       }
 
-    }
+    }], "type": "FeatureCollection"}
 
-  ],
+Coordinates (latitude and longitude) are are decimal numbers in index [0] and [1] of `coordinates[]` respectively. Elevation is considered an input and must be pre-appended for the elevation chart and elevation details to load. Elevation is passed in as a decimal number in the [2]nd index of `coordinates[]` for all features.
 
-  "type": "FeatureCollection"
-
-}
-
-
-Elevation is considered an input and must be pre-appended for the elevation chart and elevation details to load. Elevation is passed in using 
-`coordinates: [lat, long, elev]` for all features
+`coordinates: [lat, long, elev]` 
 
 ### Route
 
