@@ -1,1 +1,1017 @@
+## Models:
+
+_Note: in hindsight, this project should have been written in Typescript_
+
+### Trail
+
+A trail is represented in [GeoJSON](https://geojson.org/) format with:
+1. a valid `FeatureCollection`
+2. three (3) folders titled `Trail`, `Trailheads`, and `Campsites`
+3. `Trail` should include a single `LineString` feature composed of every coordinate from your GPS sampling.   _**This is easiest to do using [CalTopo](https://caltopo.com) and exporting to GeoJSON format**_
+4. `Trailheads` should include two or more `Marker` features that are entry points to the trail. Typically, these are defined by points on the trail that can be accessed via car or transportation. _**The coordinates of each trailhead must be on the trail**_
+5. `Campsites` should include one or more `Marker` feature for every valid overnight stay. This includes campsites, hostels, or even generic Town names to indicate there is lodging. _**The coordinates of each trailhead must be on the trail**_
+
+### Sample GeoJSON
+
+Here is a sample GeoJSON output directly from CalTopo: 
+
+    {"features": [{
+
+      "geometry": null,
+
+      "id": "179b5ea4-95d9-44f4-ae94-c95d3be6285b",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "creator": "T71VU8",
+
+        "visible": true,
+
+        "title": "Campsites",
+
+        "class": "Folder",
+
+        "updated": 1719687343133,
+
+        "labelVisible": true
+
+      }
+
+    },
+
+    {
+
+      "geometry": null,
+
+      "id": "54336a47-d75b-4268-b626-9315f3e59261",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "creator": "T71VU8",
+
+        "visible": true,
+
+        "title": "Trail",
+
+        "class": "Folder",
+
+        "updated": 1719687343131,
+
+        "labelVisible": true
+
+      }
+
+    },
+
+    {
+
+      "geometry": null,
+
+      "id": "d2b4bbd1-7f79-4c7c-94c8-1c7afe609b1c",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "creator": "T71VU8",
+
+        "visible": true,
+
+        "title": "Trailheads",
+
+        "class": "Folder",
+
+        "updated": 1719687343134,
+
+        "labelVisible": true
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          -80.0472,
+
+          40.45939,
+
+          0,
+
+          0
+
+        ],
+
+        "type": "Point"
+
+      },
+
+      "id": "1c89f93f-4868-42ca-8dcb-6705ada55723",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "marker-symbol": "point",
+
+        "creator": "T71VU8",
+
+        "marker-color": "FF0000",
+
+        "description": "",
+
+        "title": "Example Trailhead 1",
+
+        "marker-size": "1",
+
+        "class": "Marker",
+
+        "updated": 1719687375869,
+
+        "folderId": "d2b4bbd1-7f79-4c7c-94c8-1c7afe609b1c",
+
+        "marker-rotation": null
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          -80.02829,
+
+          40.44469,
+
+          0,
+
+          0
+
+        ],
+
+        "type": "Point"
+
+      },
+
+      "id": "e3cac00f-512c-4405-8ec9-7d41d9b972f9",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "marker-symbol": "point",
+
+        "creator": "T71VU8",
+
+        "marker-color": "FF0000",
+
+        "description": "",
+
+        "title": "Example Trailhead 2",
+
+        "marker-size": "1",
+
+        "class": "Marker",
+
+        "updated": 1719687402030,
+
+        "folderId": "d2b4bbd1-7f79-4c7c-94c8-1c7afe609b1c",
+
+        "marker-rotation": null
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          -80.03877,
+
+          40.45239,
+
+          0,
+
+          0
+
+        ],
+
+        "type": "Point"
+
+      },
+
+      "id": "6cce7628-1b4b-4b5d-8885-c89802038f27",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "marker-symbol": "point",
+
+        "creator": "T71VU8",
+
+        "marker-color": "FF0000",
+
+        "description": "",
+
+        "title": "Example Campsite 1",
+
+        "marker-size": "1",
+
+        "class": "Marker",
+
+        "updated": 1719687426331,
+
+        "folderId": "179b5ea4-95d9-44f4-ae94-c95d3be6285b",
+
+        "marker-rotation": null
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          [
+
+            -80.04720211029054,
+
+            40.45938893995144
+
+          ],
+
+          [
+
+            -80.04714648102338,
+
+            40.459415777229786
+
+          ],
+
+          [
+
+            -80.04715,
+
+            40.45942
+
+          ],
+
+          [
+
+            -80.04715,
+
+            40.45942
+
+          ],
+
+          [
+
+            -80.04728,
+
+            40.45951
+
+          ],
+
+          [
+
+            -80.04728,
+
+            40.45951
+
+          ],
+
+          [
+
+            -80.04726,
+
+            40.45957
+
+          ],
+
+          [
+
+            -80.04724523173721,
+
+            40.45959123140731
+
+          ],
+
+          [
+
+            -80.04724523173721,
+
+            40.45959123140731
+
+          ],
+
+          [
+
+            -80.04648779794623,
+
+            40.45901446999575
+
+          ],
+
+        ],
+
+        "type": "LineString"
+
+      },
+
+      "id": "6bf55fa5-b0db-4122-9b26-13556a6114db",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "stroke-opacity": 1,
+
+        "creator": "T71VU8",
+
+        "pattern": "solid",
+
+        "description": "",
+
+        "stroke-width": 2,
+
+        "title": "Example Trail",
+
+        "fill": "#FF0000",
+
+        "stroke": "#FF0000",
+
+        "class": "Shape",
+
+        "updated": 1719687382578,
+
+        "folderId": "54336a47-d75b-4268-b626-9315f3e59261"
+
+      }
+
+    }], "type": "FeatureCollection"}
+
+Coordinates (latitude and longitude) are are decimal numbers in index [0] and [1] of `coordinates[]` respectively. Elevation is considered an input and must be pre-appended for the elevation chart and elevation details to load. Elevation is passed in as a decimal number in the [2]nd index of `coordinates[]` for all features.
+
+`coordinates: [lat, long, elev]` 
+
+I wrote a script to call the Google Maps Elevation API to retrieve elevation data for a set of GPS coordinates and append the elevation to the original GeoJSON input
+
+https://github.com/amccafferty42/geojson-elevation
+
+Here is the output after running the script on the original file
+
+    {"features": [{
+
+      "geometry": null,
+
+      "id": "179b5ea4-95d9-44f4-ae94-c95d3be6285b",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "creator": "T71VU8",
+
+        "visible": true,
+
+        "title": "Campsites",
+
+        "class": "Folder",
+
+        "updated": 1719687343133,
+
+        "labelVisible": true
+
+      }
+
+    },
+
+    {
+
+      "geometry": null,
+
+      "id": "54336a47-d75b-4268-b626-9315f3e59261",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "creator": "T71VU8",
+
+        "visible": true,
+
+        "title": "Trail",
+
+        "class": "Folder",
+
+        "updated": 1719687343131,
+
+        "labelVisible": true
+
+      }
+
+    },
+
+    {
+
+      "geometry": null,
+
+      "id": "d2b4bbd1-7f79-4c7c-94c8-1c7afe609b1c",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "creator": "T71VU8",
+
+        "visible": true,
+
+        "title": "Trailheads",
+
+        "class": "Folder",
+
+        "updated": 1719687343134,
+
+        "labelVisible": true
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          -80.0472,
+
+          40.45939,
+
+          2100.594970703125,
+
+          0
+
+        ],
+
+        "type": "Point"
+
+      },
+
+      "id": "1c89f93f-4868-42ca-8dcb-6705ada55723",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "marker-symbol": "point",
+
+        "creator": "T71VU8",
+
+        "marker-color": "FF0000",
+
+        "description": "",
+
+        "title": "Example Trailhead 1",
+
+        "marker-size": "1",
+
+        "class": "Marker",
+
+        "updated": 1719687375869,
+
+        "folderId": "d2b4bbd1-7f79-4c7c-94c8-1c7afe609b1c",
+
+        "marker-rotation": null
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          -80.02829,
+
+          40.44469,
+
+          1898.144409179688,
+
+          0
+
+        ],
+
+        "type": "Point"
+
+      },
+
+      "id": "e3cac00f-512c-4405-8ec9-7d41d9b972f9",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "marker-symbol": "point",
+
+        "creator": "T71VU8",
+
+        "marker-color": "FF0000",
+
+        "description": "",
+
+        "title": "Example Trailhead 2",
+
+        "marker-size": "1",
+
+        "class": "Marker",
+
+        "updated": 1719687402030,
+
+        "folderId": "d2b4bbd1-7f79-4c7c-94c8-1c7afe609b1c",
+
+        "marker-rotation": null
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          -80.03877,
+
+          40.45239,
+
+          2056.326416015625,
+
+          0
+
+        ],
+
+        "type": "Point"
+
+      },
+
+      "id": "6cce7628-1b4b-4b5d-8885-c89802038f27",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "marker-symbol": "point",
+
+        "creator": "T71VU8",
+
+        "marker-color": "FF0000",
+
+        "description": "",
+
+        "title": "Example Campsite 1",
+
+        "marker-size": "1",
+
+        "class": "Marker",
+
+        "updated": 1719687426331,
+
+        "folderId": "179b5ea4-95d9-44f4-ae94-c95d3be6285b",
+
+        "marker-rotation": null
+
+      }
+
+    },
+
+    {
+
+      "geometry": {
+
+        "coordinates": [
+
+          [
+
+            -80.047202110291,
+
+            40.459388939951,
+
+            231.5773773193359
+
+          ],
+
+          [
+
+            -80.047146481023,
+
+            40.45941577723,
+
+            228.5785980224609
+
+          ],
+
+          [
+
+            -80.04715,
+
+            40.45942,
+
+            228.5611419677734
+
+          ],
+
+          [
+
+            -80.04715,
+
+            40.45942,
+
+            228.5611419677734
+
+          ],
+
+          [
+
+            -80.04728,
+
+            40.45951,
+
+            231.7974090576172
+
+          ],
+
+          [
+
+            -80.04465,
+
+            40.45755,
+
+            224.9603118896484
+
+          ],
+
+          [
+
+            -80.04465,
+
+            40.45755,
+
+            224.9603118896484
+
+          ],
+
+          [
+
+            -80.04465,
+
+            40.45755,
+
+            224.9603118896484
+
+          ],
+
+          [
+
+            -80.04179,
+
+            40.45539,
+
+            224.5872802734375
+
+          ],
+
+          [
+
+            -80.041480155897,
+
+            40.455069913117,
+
+            224.4808807373047
+
+          ],
+
+          [
+
+            -80.041480155897,
+
+            40.455069913117,
+
+            224.4808807373047
+
+          ],
+
+          [
+
+            -80.041108026301,
+
+            40.454685481716,
+
+            224.1915283203125
+
+          ],
+
+          [
+
+            -80.041108026301,
+
+            40.454685481716,
+
+            224.1915283203125
+
+          ],
+
+          [
+
+            -80.03937,
+
+            40.45289,
+
+            228.0605163574219
+
+          ],
+
+          [
+
+            -80.03937,
+
+            40.45289,
+
+            228.0605163574219
+
+          ],
+
+          [
+
+            -80.03808,
+
+            40.45178,
+
+            233.3397674560547
+
+          ],
+
+          [
+
+            -80.03757,
+
+            40.45138,
+
+            233.7153778076172
+
+          ],
+
+          [
+
+            -80.03757,
+
+            40.45138,
+
+            233.7153778076172
+
+          ],
+
+          [
+
+            -80.03687,
+
+            40.45084,
+
+            234.1039428710938
+
+          ],
+
+          [
+
+            -80.03687,
+
+            40.45084,
+
+            234.1039428710938
+
+          ],
+
+          [
+
+            -80.03628,
+
+            40.45038,
+
+            233.1835784912109
+
+          ],
+
+          [
+
+            -80.03628,
+
+            40.45038,
+
+            233.1835784912109
+
+          ],
+
+          [
+
+            -80.03368,
+
+            40.44835,
+
+            225.8460388183594
+
+          ],
+
+          [
+
+            -80.03368,
+
+            40.44835,
+
+          ]
+
+            225.8460388183594
+
+          ],
+
+          [
+
+            -80.03187,
+
+            40.44695,
+
+            222.1837768554688
+
+          ],
+
+          [
+
+            -80.03187,
+
+            40.44695,
+
+            222.1837768554688
+
+          ],
+
+          [
+
+            -80.03169,
+
+            40.44681,
+
+            221.9512023925781
+
+          ],
+
+          [
+
+            -80.03078,
+
+            40.44622,
+
+            221.8663482666016
+
+          ],
+
+          [
+
+            -80.03051,
+
+            40.44599,
+
+            222.2062225341797
+
+          ],
+
+          [
+
+            -80.03051,
+
+            40.44599,
+
+            222.2062225341797
+
+          ],
+
+          [
+
+            -80.03014,
+
+            40.44571,
+
+            221.816162109375
+
+          ],
+
+          [
+
+            -80.02988,
+
+            40.44547,
+
+            221.8613128662109
+
+          ],
+
+          [
+
+            -80.02966,
+
+            40.44531,
+
+            221.4523773193359
+
+          ],
+
+          [
+
+            -80.028471143284,
+
+            40.444528999237,
+
+            222.6386566162109
+
+          ],
+
+          [
+
+            -80.02847,
+
+            40.44453,
+
+            222.6446533203125
+
+          ],
+
+          [
+
+            -80.028288706094,
+
+            40.444691869559,
+
+            221.8269195556641
+
+          ]
+
+        ],
+
+        "type": "LineString"
+
+      },
+
+      "id": "6bf55fa5-b0db-4122-9b26-13556a6114db",
+
+      "type": "Feature",
+
+      "properties": {
+
+        "stroke-opacity": 1,
+
+        "creator": "T71VU8",
+
+        "pattern": "solid",
+
+        "description": "",
+
+        "stroke-width": 2,
+
+        "title": "Example Trail",
+
+        "fill": "#FF0000",
+
+        "stroke": "#FF0000",
+
+        "class": "Shape",
+
+        "updated": 1719687382578,
+
+        "folderId": "54336a47-d75b-4268-b626-9315f3e59261"
+
+      }
+
+    }], "type": "FeatureCollection"}
+
+### Route
+
+
 TODO
