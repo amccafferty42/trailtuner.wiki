@@ -1,25 +1,27 @@
-_Note: in hindsight, this project should have been written in Typescript_
+[GeoJSON](https://geojson.org/) is the data structures this application uses as both an input and output.
+
+_Note: in hindsight, this project should have been written in TypeScript, but uses type-less JavaScript instead._
 
 # Trails & Routes
 
 At the highest level, this application takes in a `trail` and outputs a `route`. 
 
-A `trail` is a data structure representing an entire trail. Effectively, its a GPS file made up a series of coordinates. Each coordinate is like a node. Connecting nodes makes line, which is how a `LineString` GeoJSON feature can be visualized. A `Marker` feature is simply a single coordinate pair. A `LineString` feature with its associated `Marker` features (trailheads and campsites) are what compose a valid `trail` as a GeoJSON object.
+A `trail` is a data structure representing an entire trail. Effectively, its a GPS file made up a series of coordinates. Each coordinate is like a node. Connecting nodes makes line, which is how a `LineString` GeoJSON feature can be visualized. A `Marker` feature is simply a single coordinate pair. A GeoJSON object with a `LineString` feature with its associated `Marker` features (trailheads and campsites) are what compose a valid `trail`.
 
 A `route` is the resulting output made by running a route generation algorithm on the inputting `trail`. Variables include input by the user, such as the number of days the route should take, or the number of miles each day should be traveled between two trailheads. A `route` can can also be represented as a GeoJSON object, the key difference when compared to the trail GeoJSON is that the only trailhead(s) included are the ones where the route begins and ends, a campsite for each planned night of the route, and a series of lines that represent each day of traveling. A `route` can be part of the `trail`, or the entirety. 
 
 # Trail
 
-A trail is represented in [GeoJSON](https://geojson.org/) format as:
+A trail is represented in GeoJSON format as:
 1. a valid `FeatureCollection`
 2. three (3) folders titled `Trail`, `Trailheads`, and `Campsites`
-3. `Trail` should include a single `LineString` feature composed of every coordinate from your GPS sampling.   _**This is easiest to do using [CalTopo](https://caltopo.com) and exporting to GeoJSON format**_
+3. `Trail` should include a single `LineString` feature composed of every coordinate from your GPS sampling.   _**This is easiest to do using CalTopo and exporting to GeoJSON format**_
 4. `Trailheads` should include two or more `Marker` features that are entry points to the trail. Typically, these are defined by points on the trail that can be accessed via car or transportation. _**The coordinates of each trailhead must be on the trail**_
 5. `Campsites` should include one or more `Marker` feature for every valid overnight stay. This includes campsites, hostels, or even generic Town names to indicate there is lodging. _**The coordinates of each trailhead must be on the trail**_
 
 ## Sample GeoJSON without elevation
 
-Here is an "Example Trail" exported to GeoJSON directly from CalTopo: 
+Here is an "Example Trail" exported to GeoJSON directly from [CalTopo](https://caltopo.com): 
 
     {"features": [{
 
@@ -1021,6 +1023,6 @@ Here is the output after running the script on the original file
 
     }], "type": "FeatureCollection"}
 
+## Loading the trail
 
-
-TODO
+The application provides a list of trails for the user to choose. A trail can be added one-time by clicking `change trail`, then uploading the GeoJSON to the application. Pre-existing trails are stored in an array `trails[]` and are available to select in the drop down list.
