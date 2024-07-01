@@ -6,9 +6,9 @@ _Note: in hindsight, this project should have been written in TypeScript, but us
 
 At the highest level, this application takes in a `trail` and outputs a `route`. 
 
-A `trail` is a data structure representing an entire trail. Effectively, its a GPS file made up a series of coordinates. Each coordinate is like a node. Connecting nodes makes line, which is how a `LineString` GeoJSON feature can be visualized. A `Marker` feature is simply a single coordinate pair. A GeoJSON object with a `LineString` feature with its associated `Marker` features (trailheads and campsites) are what compose a valid `trail`.
+A `trail` is a data structure representing an entire trail. Effectively, its a GPS file made up a series of coordinates. Each coordinate is like a node. Connecting nodes makes line, which is how a `LineString` GeoJSON feature can be visualized. A `Point` feature is simply a single coordinate pair. A GeoJSON object with a `LineString` feature with its associated `Point` features (trailheads and campsites) compose a `trail`.
 
-A `route` is the resulting output made by running a route generation algorithm on the inputting `trail`. Variables include input by the user, such as the number of days the route should take, or the number of miles each day should be traveled between two trailheads. A `route` can can also be represented as a GeoJSON object, the key difference when compared to the trail GeoJSON is that the only trailhead(s) included are the ones where the route begins and ends, a campsite for each planned night of the route, and a series of lines that represent each day of traveling. A `route` can be part of the `trail`, or the entirety. 
+A `route` is the resulting output made by running a route generation algorithm on the inputting `trail`. Variables include input by the user, such as the number of days the route should take, or the number of miles each day should be traveled between two trailheads. A `route` can can also be represented as a GeoJSON object, the key difference when compared to the trail GeoJSON is that it only includes a start and end trailhead, a campsite for each planned night, and a series of lines (routes) for each day of traveling.
 
 # Trail
 
@@ -16,16 +16,19 @@ A `trail` is a data structure representing an entire trail.
 
 ## Format
 
-A trail is represented in GeoJSON format as:
-1. `FeatureCollection` including:
-2. `Trail`, `Trailheads`, and `Campsites` folders
-3. `Trail` must include a single `LineString` feature composed of all the coordinates of the trail. _Note: this is easiest to create using CalTopo and exporting as a GeoJSON_
-4. `Trailheads` must include two or more `Marker` features to serve as the start and end of the route. The coordinates of each `Marker` must be on trail.
-5. `Campsites` must include one or more `Marker` feature for each overnight stay along the route. The coordinates of each `Marker` must be on trail.
+A trail is represented in GeoJSON format as a `FeatureCollection` including:
+1. A `Trail` `Folder` feature that contains _one_ `LineString` feature composed of all the coordinates of the trail
+2. A `Trailheads` `Folder` feature that contains _two or more_ `Point` features to serve as the start and end of the route
+3. A `Campsites` `Folder` feature that contains _one or more_ `Point` feature(s) for each overnight stay along the route
+
+_Notes:_ 
+
+* _the coordinates of each `Point` must be on trail, or the app will not recognize it as valid_
+* _creating all of the above features is easiest using [CalTopo](https://caltopo.com) and exporting to GeoJSON format_
 
 ## Sample GeoJSON without elevation
 
-Here is an "Example Trail" exported to GeoJSON directly from [CalTopo](https://caltopo.com): 
+Here is an "Example Trail" exported to GeoJSON directly from CalTopo: 
 
     {"features": [{
 
@@ -263,17 +266,17 @@ Here is an "Example Trail" exported to GeoJSON directly from [CalTopo](https://c
 
           [
 
-            -80.04720211029054,
+            -80.04720,
 
-            40.45938893995144
+            40.45938
 
           ],
 
           [
 
-            -80.04714648102338,
+            -80.04714,
 
-            40.459415777229786
+            40.45941
 
           ],
 
@@ -299,47 +302,7 @@ Here is an "Example Trail" exported to GeoJSON directly from [CalTopo](https://c
 
             40.45951
 
-          ],
-
-          [
-
-            -80.04728,
-
-            40.45951
-
-          ],
-
-          [
-
-            -80.04726,
-
-            40.45957
-
-          ],
-
-          [
-
-            -80.04724523173721,
-
-            40.45959123140731
-
-          ],
-
-          [
-
-            -80.04724523173721,
-
-            40.45959123140731
-
-          ],
-
-          [
-
-            -80.04648779794623,
-
-            40.45901446999575
-
-          ],
+          ]
 
         ],
 
@@ -629,31 +592,21 @@ Here is the output after running the script on the original file
 
           [
 
-            -80.047202110291,
+            -80.04720,
 
-            40.459388939951,
+            40.45938,
 
-            231.5773773193359
-
-          ],
-
-          [
-
-            -80.047146481023,
-
-            40.45941577723,
-
-            228.5785980224609
+            231.57737
 
           ],
 
           [
 
-            -80.04715,
+            -80.04714,
 
-            40.45942,
+            40.45941,
 
-            228.5611419677734
+            228.57859
 
           ],
 
@@ -663,7 +616,17 @@ Here is the output after running the script on the original file
 
             40.45942,
 
-            228.5611419677734
+            228.56114
+
+          ],
+
+          [
+
+            -80.04715,
+
+            40.45942,
+
+            228.56114
 
           ],
 
@@ -673,319 +636,7 @@ Here is the output after running the script on the original file
 
             40.45951,
 
-            231.7974090576172
-
-          ],
-
-          [
-
-            -80.04465,
-
-            40.45755,
-
-            224.9603118896484
-
-          ],
-
-          [
-
-            -80.04465,
-
-            40.45755,
-
-            224.9603118896484
-
-          ],
-
-          [
-
-            -80.04465,
-
-            40.45755,
-
-            224.9603118896484
-
-          ],
-
-          [
-
-            -80.04179,
-
-            40.45539,
-
-            224.5872802734375
-
-          ],
-
-          [
-
-            -80.041480155897,
-
-            40.455069913117,
-
-            224.4808807373047
-
-          ],
-
-          [
-
-            -80.041480155897,
-
-            40.455069913117,
-
-            224.4808807373047
-
-          ],
-
-          [
-
-            -80.041108026301,
-
-            40.454685481716,
-
-            224.1915283203125
-
-          ],
-
-          [
-
-            -80.041108026301,
-
-            40.454685481716,
-
-            224.1915283203125
-
-          ],
-
-          [
-
-            -80.03937,
-
-            40.45289,
-
-            228.0605163574219
-
-          ],
-
-          [
-
-            -80.03937,
-
-            40.45289,
-
-            228.0605163574219
-
-          ],
-
-          [
-
-            -80.03808,
-
-            40.45178,
-
-            233.3397674560547
-
-          ],
-
-          [
-
-            -80.03757,
-
-            40.45138,
-
-            233.7153778076172
-
-          ],
-
-          [
-
-            -80.03757,
-
-            40.45138,
-
-            233.7153778076172
-
-          ],
-
-          [
-
-            -80.03687,
-
-            40.45084,
-
-            234.1039428710938
-
-          ],
-
-          [
-
-            -80.03687,
-
-            40.45084,
-
-            234.1039428710938
-
-          ],
-
-          [
-
-            -80.03628,
-
-            40.45038,
-
-            233.1835784912109
-
-          ],
-
-          [
-
-            -80.03628,
-
-            40.45038,
-
-            233.1835784912109
-
-          ],
-
-          [
-
-            -80.03368,
-
-            40.44835,
-
-            225.8460388183594
-
-          ],
-
-          [
-
-            -80.03368,
-
-            40.44835,
-
-          ]
-
-            225.8460388183594
-
-          ],
-
-          [
-
-            -80.03187,
-
-            40.44695,
-
-            222.1837768554688
-
-          ],
-
-          [
-
-            -80.03187,
-
-            40.44695,
-
-            222.1837768554688
-
-          ],
-
-          [
-
-            -80.03169,
-
-            40.44681,
-
-            221.9512023925781
-
-          ],
-
-          [
-
-            -80.03078,
-
-            40.44622,
-
-            221.8663482666016
-
-          ],
-
-          [
-
-            -80.03051,
-
-            40.44599,
-
-            222.2062225341797
-
-          ],
-
-          [
-
-            -80.03051,
-
-            40.44599,
-
-            222.2062225341797
-
-          ],
-
-          [
-
-            -80.03014,
-
-            40.44571,
-
-            221.816162109375
-
-          ],
-
-          [
-
-            -80.02988,
-
-            40.44547,
-
-            221.8613128662109
-
-          ],
-
-          [
-
-            -80.02966,
-
-            40.44531,
-
-            221.4523773193359
-
-          ],
-
-          [
-
-            -80.028471143284,
-
-            40.444528999237,
-
-            222.6386566162109
-
-          ],
-
-          [
-
-            -80.02847,
-
-            40.44453,
-
-            222.6446533203125
-
-          ],
-
-          [
-
-            -80.028288706094,
-
-            40.444691869559,
-
-            221.8269195556641
+            231.79740
 
           ]
 
