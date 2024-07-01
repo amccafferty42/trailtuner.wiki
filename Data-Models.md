@@ -12,8 +12,6 @@ A `route` is a data structure representing an itinerary along a trail. It the re
 
 # Trail
 
-A `trail` is a data structure representing an entire trail.
-
 A `trail` is represented in GeoJSON format as a `FeatureCollection` including:
 1. A `Trail` `Folder` feature that contains _one_ `LineString` feature composed of all the coordinates of the trail
 2. A `Trailheads` `Folder` feature that contains _two or more_ `Point` features to serve as the start and end of the route
@@ -24,7 +22,7 @@ _Notes:_
 * _the coordinates of each `Point` must be on trail, or the app will not recognize it as valid_
 * _creating all of the above features is easiest using [CalTopo](https://caltopo.com) and exporting to GeoJSON format_
 
-## Sample Trail without elevation
+## Example Trail w/o elevation
 
 Here is an "Example Trail" exported to GeoJSON directly from CalTopo: 
 
@@ -185,19 +183,21 @@ Here is an "Example Trail" exported to GeoJSON directly from CalTopo:
       }
     }], "type": "FeatureCollection"}
 
-## Sample Trail with elevation
+Coordinates (latitude and longitude) are decimal numbers in index [0] and [1] of `coordinates[]` respectively. Every feature, except for a `Folder`, will include coordinates.
 
-Coordinates (latitude and longitude) are decimal numbers in index [0] and [1] of `coordinates[]` respectively. Elevation is considered an input and must be pre-appended for the elevation chart and elevation details to be loaded. Elevation is passed in as a decimal number in the [2]nd index of `coordinates[]` for _all_ features.
+However, notice that CalTopo _only_ exports the coordinates and there is no associated elevation data. This is because elevation data is stored in a standardized database that can be accessed via APIs, such as [Google Elevation API](https://developers.google.com/maps/documentation/elevation/overview). Most, if not all, mapping tools do not bother exporting elevation data because they did not generate it in the first place! Consider that mapping on a 2D map does not factor in elevation, only latitude and longitude coordinates of each position sample.
+
+## Example Trail w/ elevation
+
+For Trailtuner, elevation is considered an input and must be pre-appended for the elevation chart and elevation details to load. Elevation is passed in as a decimal number in the [2]nd index of `coordinates[]`.
 
 `coordinates: [lat, long, elev]` 
 
-I wrote a script to call the Google Maps Elevation API to retrieve elevation data for a set of GPS coordinates and append the elevation to the original GeoJSON input. The setup process is still a bit of PITA. Elevations are actually stored in a standardized database that you can access via APIs, such as Google's. Most, if not all, mapping tools do not bother exporting elevation data, since mapping on a 2D map does not factor in elevation, this data can simply be retrieved after the lat/long coordinates are exported.
-
-Script to append elevation data to a GeoJSON file:
+Retrieving elevation data for every coordinate pair and appending it to the GeoJSON is a bit of a PITA, but only needs to be done once. I wrote an external script to call the Google Maps Elevation API to retrieve elevation data and append the elevation to the original GeoJSON input:
 
 https://github.com/amccafferty42/geojson-elevation
 
-Here is the same "Example Trail" exported to GeoJSON directly from CalTopo and running the elevation script:
+Here is the same "Example Trail" after running the elevation script:
 
     {"features": [{
       "geometry": null,
@@ -361,21 +361,16 @@ Here is the same "Example Trail" exported to GeoJSON directly from CalTopo and r
       }
     }], "type": "FeatureCollection"}
 
-
-## Non-GeoJSON Trail
-
-A `trail` does not quite exist outside of the GeoJSON format that is initially fed into the application. Rather, the application simply extracts all of the `Point` features in their respective `Folder` features into variables, `trailFeature`, `trailheadFeatures[]`, `campsiteFeatures[]` respectively. From this point, the data is still in the JSON structure of a `Feature`, but the GeoJSON as a whole is sort of forgotten about until it is time to export the resulting route.
+This `trail` GeoJSON is now ready to be input into the application via the `change trail` button on the UI. It is important to understand that a `trail` does not quite exist outside of the GeoJSON format that is initially fed into the application. Rather, the application simply extracts all of the `Point` features (linked to their respective `Folder` features) into variables: `trailFeature`, `trailheadFeatures[]`, and `campsiteFeatures[]`. From this point, the data is still in the JSON structure of an individual `Feature`, but the GeoJSON as a whole is sort of forgotten about.
 
 # Route
 
-A `route` is a data structure representing an itinerary along a trail.
-
 A `route` is represented in GeoJSON format as a `FeatureCollection` including:
-1. A `Trail` `Folder` feature that contains _one_ `LineString` feature composed of every coordinate of the full trail, as well as an individual `LineString` for each day of traveling
+1. A `Trail` `Folder` feature that contains _one_ `LineString` feature composed of every coordinate of the full trail, as well as an individual `LineString` for each day
 2. A `Trailheads` `Folder` feature that contains _two_ `Point` features to serve as the start and end of the route
 3. A `Campsites` `Folder` feature that contains _zero or more_ `Point` features for each overnight stay along the route
 
-## Sample Route
+## Example Route
 
 Here is an "Example Trail" exported directly from Trailtuner: 
 
@@ -658,9 +653,9 @@ Here is an "Example Trail" exported directly from Trailtuner:
       "type": "Feature"
     }], "type": "FeatureCollection"}
 
-The `Trail` folder now contains several `LineString` features, each with a sequential `"title": "Day #"`. Combining each days' `LineString` features would include the same coordinates as the `LineString` with `"title": "Full Route"`.
+The `Trail` folder now contains several `LineString` features, each with a sequential `"title": "Day #"`. Combining each days' `LineString` features would make up the same coordinates as the `LineString` with `"title": "Full Route"`.
 
-You will also notice some additional coordinates generated in the output of index [3] and [4] of `coordinates[]`. A number representing `distance in kilometers` from an arbitrary starting trailhead (i.e. distance: 0) is stored in index `[3]`. Sometimes, that number needs to be `adjusted distance in kilometers` whenever a loop route wraps around the arbitrary starting trailhead. These numbers are only relevant to the Trailtuner application and are used in generating the 2D elevation chart.
+You will also notice some additional numbers generated in the output of index [3] and [4] of `coordinates[]`. These are for `distance in kilometers` and `adjusted distance in kilometers`. These are not particularly important at this point, but they are essentially relative distances used in the route generation process.
 
 # Day
 
@@ -754,4 +749,6 @@ This representation of a `route` includes more metadata than is necessary to exp
 
 `distance`, and some other metadata like `elevation`, is stored in the `properties{}` of each `Point` feature. Trailtuner uses the relative distances in kilometers of all the `Point` features to generate a `route`, _not_ the coordinates. _Relative distance_ simply means that one trailhead is selected as a starting point (i.e. `distance: 0`), and all other trailheads/campsites are some distance in kilometers away from it (i.e. `distance: 10`).
 
-_Fun Fact: this application was originally created using generic objects with only a relative distance field, coordinates did not even exist. However, I realized that relative distances could be determined from actual GPS coordinates whenever the trail is first loaded. I retro-fitted the application to work with GeoJSON, but all logic is built around the distances of each marker to the others._
+_Fun Fact: this application was originally created using generic objects with only a relative distance field, coordinates did not even exist. However, I realized that relative distances could be determined from actual GPS coordinates whenever the trail is first loaded. I retro-fitted the application to work with GeoJSON, but all logic is built around the distance of one point to another._
+
+Refer to the Route Generation page for documentation on how a route is generated.
