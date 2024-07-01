@@ -363,10 +363,6 @@ Here is the same "Example Trail" exported to GeoJSON directly from CalTopo and r
       }
     }], "type": "FeatureCollection"}
 
-## Loading the trail
-
-The application provides a list of trails for the user to choose. A trail can be added one-time by clicking `change trail`, then uploading the GeoJSON to the application. Pre-existing trails are stored in an array `trails[]` and are available to select in the drop down list.
-
 # Route
 
 A `route` is a data structure representing an itinerary for either a section or the entirety of a trail
