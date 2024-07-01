@@ -662,11 +662,11 @@ The `Trail` folder now contains several `LineString` features, each with a seque
 
 You will also notice some additional coordinates generated in the output of index [3] and [4] of `coordinates[]`. A number representing `distance in kilometers` from an arbitrary starting trailhead (i.e. distance: 0) is stored in index `[3]`. Sometimes, that number needs to be `adjusted distance in kilometers` whenever a loop route wraps around the arbitrary starting trailhead. These numbers are only relevant to the Trailtuner application and are used in generating the 2D elevation chart.
 
-## Non-GeoJSON Route
+# Day
 
-As previously covered, a `route` is exported output in GeoJSON format. However, when the app processes the inputs before a finalized GeoJSON export is requested by the user, the data structure of a `route` looks different. To clarify, a `route` is _not_ in GeoJSON format after the route length, trailheads, and campsites are initially generated in the source code. This other representation of a `route` is _much more_ important to understand, but is still relatively straight-forward.
+As previously covered, a `route` is the exported output of the Trailtuner application in GeoJSON format. However, when the app is processing the inputs before a finalized GeoJSON export is requested by the user, the data structure of a `route` is quite different. To clarify, a `route` is _not_ in GeoJSON format when initially generated in the source code. This other representation of a `route` can be thought of as a collection of individually contained `day` objects.
 
-A `route` as it exists in the source code is represented by a global array, `route[]`, where each index is a `day{}` of the route. The object structure of a `day{}` is as follows:
+A `route` as it exists in the source code is represented by a global array, `route[]`, where each index is a `day` of the route. The object structure of a `day` is as follows:
 1. `date` refers to the JavaScript Date
 2. `start` is a `Point` feature where the day starts (trailhead or campsite)
 3. `end` is a `Point` feature where the day ends (trailhead or campsite)
