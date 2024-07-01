@@ -8,13 +8,11 @@ At the highest level, this application takes in a `trail` and outputs a `route`.
 
 A `trail` is a data structure representing an entire trail. Effectively, its a GPS file made up a series of coordinates. Each coordinate is like a node. Connecting nodes makes line, which is how a `LineString` GeoJSON feature can be visualized. A `Point` feature is simply a single coordinate pair. A GeoJSON object with a `LineString` feature with its associated `Point` features (trailheads and campsites) compose a `trail`.
 
-A `route` is the resulting output made by running a route generation algorithm on the inputting `trail`. Variables include input by the user, such as the number of days the route should take, or the number of miles each day should be traveled between two trailheads. A `route` can can also be represented as a GeoJSON object, the key difference when compared to the trail GeoJSON is that it only includes a start and end trailhead, a campsite for each planned night, and a series of lines (routes) for each day of traveling.
+A `route` is a data structure representing an itinerary along a trail. It the resulting output made by running a route generation algorithm on the input `trail`. Variables include input by the user, such as the number of days the route should take, or the number of miles each day should be traveled between two trailheads. A `route` can can also be represented as a GeoJSON object, the key difference when compared to the trail GeoJSON is that it only includes a start and end trailhead, a campsite for each planned night, and a series of lines/coordinates for each day of traveling.
 
 # Trail
 
 A `trail` is a data structure representing an entire trail.
-
-## Format
 
 A `trail` is represented in GeoJSON format as a `FeatureCollection` including:
 1. A `Trail` `Folder` feature that contains _one_ `LineString` feature composed of all the coordinates of the trail
@@ -365,12 +363,9 @@ Here is the same "Example Trail" exported to GeoJSON directly from CalTopo and r
 
 # Route
 
-A `route` is a data structure representing an itinerary for either a section or the entirety of a trail.
-
-## Format
+A `route` is a data structure representing an itinerary along a trail.
 
 A `route` is represented in GeoJSON format as a `FeatureCollection` including:
-
 1. A `Trail` `Folder` feature that contains _one_ `LineString` feature composed of every coordinate of the full trail, as well as an individual `LineString` for each day of traveling
 2. A `Trailheads` `Folder` feature that contains _two_ `Point` features to serve as the start and end of the route
 3. A `Campsites` `Folder` feature that contains _zero or more_ `Point` features for each overnight stay along the route
@@ -658,6 +653,6 @@ Here is an "Example Trail" exported directly from Trailtuner:
       "type": "Feature"
     }], "type": "FeatureCollection"}
 
-The `Trail` folder now contains several `LineString` features, each with a sequential `"title": "Day #"`. Combining each days' `LineString` features would be the same as the `LineString` with `"title": "Full Route"`.
+The `Trail` folder now contains several `LineString` features, each with a sequential `"title": "Day #"`. Combining each days' `LineString` features would include the same coordinates as the `LineString` with `"title": "Full Route"`.
 
 You will also notice some additional coordinates generated in the output of index [3] and [4] of `coordinates[]`. A number representing `distance in kilometers` from an arbitrary starting trailhead (i.e. distance = 0) is stored in index `[3]`. Sometimes, that number needs to be `adjusted distance in kilometers` whenever a loop route wraps around the arbitrary starting trailhead. These numbers are only relevant to the Trailtuner application and are used in generating the 2D elevation chart.
