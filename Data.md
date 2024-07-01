@@ -365,13 +365,13 @@ Here is the same "Example Trail" exported to GeoJSON directly from CalTopo and r
 
 # Route
 
-A `route` is a data structure representing an itinerary for either a section or the entirety of a trail
+A `route` is a data structure representing an itinerary for either a section or the entirety of a trail.
 
 ## Format
 
 A `route` is represented in GeoJSON format as a `FeatureCollection` including:
 
-1. A `Trail` `Folder` feature that contains _one_ `LineString` feature composed of every coordinate of the `Full Trail`, as well as an individual `LineString` for each day of traveling
+1. A `Trail` `Folder` feature that contains _one_ `LineString` feature composed of every coordinate of the full trail, as well as an individual `LineString` for each day of traveling
 2. A `Trailheads` `Folder` feature that contains _two_ `Point` features to serve as the start and end of the route
 3. A `Campsites` `Folder` feature that contains _zero or more_ `Point` features for each overnight stay along the route
 
@@ -660,4 +660,4 @@ Here is an "Example Trail" exported directly from Trailtuner:
 
 The `Trail` folder now contains several `LineString` features, each with a sequential `"title": "Day #"`. Combining each days' `LineString` features would be the same as the `LineString` with `"title": "Full Route"`.
 
-You will also notice some additional coordinates generated in the output of index [3] and [4] of `coordinates[]`. A number representing `distance in kilometers` from an arbitrary starting trailhead (i.e. distance = 0) is stored in index `[3]`. Sometimes, that number needs to be `adjusted distance in kilometers` whenever a loop route wraps around the arbitrary starting trailhead. These numbers are only relevant to the Trailtuner application and are only used in generating the 2D elevation chart.
+You will also notice some additional coordinates generated in the output of index [3] and [4] of `coordinates[]`. A number representing `distance in kilometers` from an arbitrary starting trailhead (i.e. distance = 0) is stored in index `[3]`. Sometimes, that number needs to be `adjusted distance in kilometers` whenever a loop route wraps around the arbitrary starting trailhead. These numbers are only relevant to the Trailtuner application and are used in generating the 2D elevation chart.
