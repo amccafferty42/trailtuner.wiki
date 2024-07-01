@@ -26,7 +26,7 @@ _Notes:_
 * _the coordinates of each `Point` must be on trail, or the app will not recognize it as valid_
 * _creating all of the above features is easiest using [CalTopo](https://caltopo.com) and exporting to GeoJSON format_
 
-## Sample Trail GeoJSON without elevation
+## Sample Trail without elevation
 
 Here is an "Example Trail" exported to GeoJSON directly from CalTopo: 
 
@@ -187,7 +187,7 @@ Here is an "Example Trail" exported to GeoJSON directly from CalTopo:
       }
     }], "type": "FeatureCollection"}
 
-## Sample Trail GeoJSON with elevation
+## Sample Trail with elevation
 
 Coordinates (latitude and longitude) are decimal numbers in index [0] and [1] of `coordinates[]` respectively. Elevation is considered an input and must be pre-appended for the elevation chart and elevation details to be loaded. Elevation is passed in as a decimal number in the [2]nd index of `coordinates[]` for _all_ features.
 
@@ -375,7 +375,7 @@ A `route` is represented in GeoJSON format as a `FeatureCollection` including:
 2. A `Trailheads` `Folder` feature that contains _two_ `Point` features to serve as the start and end of the route
 3. A `Campsites` `Folder` feature that contains _zero or more_ `Point` features for each overnight stay along the route
 
-## Sample Route GeoJSON output
+## Sample Route
 
 Here is an "Example Trail" exported directly from Trailtuner: 
 
