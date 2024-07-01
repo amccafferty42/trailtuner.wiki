@@ -671,7 +671,7 @@ A `route` as it exists in the source code is represented by a global array, `rou
 7. `elevationGain` refers to the elevation gain in meters between the `start` and `end`
 8. `elevationGain` refers to the elevation loss in meters between the `start` and `end`
 
-## Sample Day
+## Example Day
 
 Here is an "Example Day" of a `route[]`: 
 
