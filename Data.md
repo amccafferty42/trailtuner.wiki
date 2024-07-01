@@ -2,7 +2,7 @@
 
 _Note: in hindsight, this project should have been written in TypeScript, but uses type-less JavaScript instead._
 
-# Trails & Routes
+# Overview
 
 At the highest level, this application takes in a `trail` and outputs a `route`. 
 
