@@ -361,6 +361,11 @@ Here is the same "Example Trail" exported to GeoJSON directly from CalTopo and r
       }
     }], "type": "FeatureCollection"}
 
+
+## Non-GeoJSON Trail
+
+A `trail` does not quite exist outside of the GeoJSON format that is initially fed into the application. Rather, the application simply extracts all of the `Point` features in their respective `Folder` features into variables, `trailFeature`, `trailheadFeatures[]`, `campsiteFeatures[]` respectively. From this point, the data is still in the JSON structure of a `Feature`, but the GeoJSON as a whole is sort of forgotten about until it is time to export the resulting route.
+
 # Route
 
 A `route` is a data structure representing an itinerary along a trail.
@@ -655,4 +660,27 @@ Here is an "Example Trail" exported directly from Trailtuner:
 
 The `Trail` folder now contains several `LineString` features, each with a sequential `"title": "Day #"`. Combining each days' `LineString` features would include the same coordinates as the `LineString` with `"title": "Full Route"`.
 
-You will also notice some additional coordinates generated in the output of index [3] and [4] of `coordinates[]`. A number representing `distance in kilometers` from an arbitrary starting trailhead (i.e. distance = 0) is stored in index `[3]`. Sometimes, that number needs to be `adjusted distance in kilometers` whenever a loop route wraps around the arbitrary starting trailhead. These numbers are only relevant to the Trailtuner application and are used in generating the 2D elevation chart.
+You will also notice some additional coordinates generated in the output of index [3] and [4] of `coordinates[]`. A number representing `distance in kilometers` from an arbitrary starting trailhead (i.e. distance: 0) is stored in index `[3]`. Sometimes, that number needs to be `adjusted distance in kilometers` whenever a loop route wraps around the arbitrary starting trailhead. These numbers are only relevant to the Trailtuner application and are used in generating the 2D elevation chart.
+
+## Non-GeoJSON Route
+
+As previously covered, a `route` is exported output in GeoJSON format. However, when the app processes the inputs before a finalized GeoJSON export is requested by the user, the data structure of a `route` looks different. To clarify, a `route` is _not_ in GeoJSON format after the route length, trailheads, and campsites are initially generated in the source code. This other representation of a `route` is _much more_ important to understand, but is still relatively straight-forward.
+
+A `route` as it exists in the source code is represented by a global array, `route[]`, where each index is a `day{}` of the route. The object structure of a `day{}` is as follows:
+1. `index` refers to the number day
+2. `date` refers to the JavaScript Date
+3. `start` is a `Point` feature where the day starts (trailhead or campsite)
+4. `end` is a `Point` feature where the day ends (trailhead or campsite)
+5. `prev_site` is a `Point` feature that points to the previous campsite relative to the `end`
+6. `next_site` is a `Point` feature that points to the next campsite relative to the `end`
+7. `length` refers to the distance in kilometers between the `start` and `end`
+8. `elevationGain` refers to the elevation gain in meters between the `start` and `end`
+9. `elevationGain` refers to the elevation loss in meters between the `start` and `end`
+
+This representation of a `route` includes more metadata to display to display to the user than is necessary to export into GeoJSON. Notice how there is no reference to any `LineString` features. This is because the specific coordinates of each days' path are not necessary for calculation at all! The original `LineString` for the `Full Trail` eventually needs to be split up into day-by-day sections and appended to the GeoJSON `route`, but this is irrelevant for generating a route candidate (only used to display the route segment on the map and chart). 
+
+`distance`, and some other metadata like `elevation`, is stored in the `properties{}` of each `Point` feature. Trailtuner uses the _relative distances in kilometers_ of all the `Point` features to generate a `route`, not the coordinates. _Relative distance_ simply means that one trailhead needs to be selected as a starting point (i.e. `distance: 0`), and all other trailheads/campsites are some distance in kilometers away from it (i.e. `distance: 10`).
+
+_Fun Fact: this application was originally created using generic objects with only a relative distance field, coordinates did not even exist. However, I realized that relative distances could be determined from actual GPS coordinates whenever the trail is first loaded. I retro-fitted the application to work with GeoJSON, but all logic stems from the relative distances of each marker to the others._
+
+A `route` is just a collection of `days`. A `day` is essentially just a `start` and an `end`. `start` and `end` are just `Point` features, in the exact same structure as they exist in a GeoJSON object.
