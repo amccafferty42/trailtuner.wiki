@@ -667,20 +667,91 @@ You will also notice some additional coordinates generated in the output of inde
 As previously covered, a `route` is exported output in GeoJSON format. However, when the app processes the inputs before a finalized GeoJSON export is requested by the user, the data structure of a `route` looks different. To clarify, a `route` is _not_ in GeoJSON format after the route length, trailheads, and campsites are initially generated in the source code. This other representation of a `route` is _much more_ important to understand, but is still relatively straight-forward.
 
 A `route` as it exists in the source code is represented by a global array, `route[]`, where each index is a `day{}` of the route. The object structure of a `day{}` is as follows:
-1. `index` refers to the number day
-2. `date` refers to the JavaScript Date
-3. `start` is a `Point` feature where the day starts (trailhead or campsite)
-4. `end` is a `Point` feature where the day ends (trailhead or campsite)
-5. `prev_site` is a `Point` feature that points to the previous campsite relative to the `end`
-6. `next_site` is a `Point` feature that points to the next campsite relative to the `end`
-7. `length` refers to the distance in kilometers between the `start` and `end`
-8. `elevationGain` refers to the elevation gain in meters between the `start` and `end`
-9. `elevationGain` refers to the elevation loss in meters between the `start` and `end`
+1. `date` refers to the JavaScript Date
+2. `start` is a `Point` feature where the day starts (trailhead or campsite)
+3. `end` is a `Point` feature where the day ends (trailhead or campsite)
+4. `prev_site` is a `Point` feature that points to the previous campsite relative to the `end`
+5. `next_site` is a `Point` feature that points to the next campsite relative to the `end`
+6. `length` refers to the distance in kilometers between the `start` and `end`
+7. `elevationGain` refers to the elevation gain in meters between the `start` and `end`
+8. `elevationGain` refers to the elevation loss in meters between the `start` and `end`
 
-This representation of a `route` includes more metadata to display to display to the user than is necessary to export into GeoJSON. Notice how there is no reference to any `LineString` features. This is because the specific coordinates of each days' path are not necessary for calculation at all! The original `LineString` for the `Full Trail` eventually needs to be split up into day-by-day sections and appended to the GeoJSON `route`, but this is irrelevant for generating a route candidate (only used to display the route segment on the map and chart). 
+## Sample Day
 
-`distance`, and some other metadata like `elevation`, is stored in the `properties{}` of each `Point` feature. Trailtuner uses the _relative distances in kilometers_ of all the `Point` features to generate a `route`, not the coordinates. _Relative distance_ simply means that one trailhead needs to be selected as a starting point (i.e. `distance: 0`), and all other trailheads/campsites are some distance in kilometers away from it (i.e. `distance: 10`).
+Here is an "Example Day" of a `route[]`: 
 
-_Fun Fact: this application was originally created using generic objects with only a relative distance field, coordinates did not even exist. However, I realized that relative distances could be determined from actual GPS coordinates whenever the trail is first loaded. I retro-fitted the application to work with GeoJSON, but all logic stems from the relative distances of each marker to the others._
+```
+[{
+  "date": "2024-07-01T04:00:00.000Z",
+  "start": {
+    "geometry": {
+      "coordinates": [
+        -79.49006371200086,
+        39.871190202850165,
+        373,
+        0,
+        0
+      ],
+      "type": "Point"
+    },
+    "id": "90c3c475-176f-4975-bb93-08c32546466c",
+    "type": "Feature",
+    "properties": {
+      "marker-symbol": "circle-p",
+      "creator": "T71VU8",
+      "marker-color": "000000",
+      "description": "",
+      "title": "Example Trailhead",
+      "marker-size": "1",
+      "class": "Marker",
+      "updated": 1692019490179,
+      "folderId": "5f0f1da4-99a7-455a-831a-2eb30b38f9aa",
+      "marker-rotation": null,
+      "distance": 0,
+      "elevation": 373.028,
+      "elevationGain": 0,
+      "elevationLoss": 0
+    }
+  },
+  "end": {
+    "geometry": {
+      "coordinates": [
+        -79.27279472351076,
+        40.059089072199264,
+        871.4,
+        45.59384781275352,
+        45.59384781275352
+      ],
+      "type": "Point"
+    },
+    "id": "304b8a9a-5bf0-49ed-90e2-945bb811a068",
+    "type": "Feature",
+    "properties": {
+      "marker-symbol": "circle-p",
+      "creator": "T71VU8",
+      "marker-color": "000000",
+      "description": "",
+      "title": "Example Campsite",
+      "marker-size": "1",
+      "class": "Marker",
+      "updated": 1692019490183,
+      "folderId": "5f0f1da4-99a7-455a-831a-2eb30b38f9aa",
+      "marker-rotation": null,
+      "distance": 45.59384781275352,
+      "elevation": 869.197,
+      "elevationGain": 1906.3759999999986,
+      "elevationLoss": 1410.2070000000026
+    }
+  },
+  "length": 45.59384781275352,
+  "elevationGain": 1906.3759999999986,
+  "elevationLoss": 1410.2070000000026
+},
+{ . . . }]
+```
 
-A `route` is just a collection of `days`. A `day` is essentially just a `start` and an `end`. `start` and `end` are just `Point` features, in the exact same structure as they exist in a GeoJSON object.
+This representation of a `route` includes more metadata than is necessary to export into the final GeoJSON `route`. Notice how there is no reference to any `LineString` features. This is because the specific coordinates of each days' path are not necessary for calculation at all! The original `LineString` for the full trail eventually needs to be split up into day-by-day sections and appended to the GeoJSON `route`, but this is irrelevant for generating a route candidate (it is only used to display the route segment on the map and chart). 
+
+`distance`, and some other metadata like `elevation`, is stored in the `properties{}` of each `Point` feature. Trailtuner uses the relative distances in kilometers of all the `Point` features to generate a `route`, _not_ the coordinates. _Relative distance_ simply means that one trailhead is selected as a starting point (i.e. `distance: 0`), and all other trailheads/campsites are some distance in kilometers away from it (i.e. `distance: 10`).
+
+_Fun Fact: this application was originally created using generic objects with only a relative distance field, coordinates did not even exist. However, I realized that relative distances could be determined from actual GPS coordinates whenever the trail is first loaded. I retro-fitted the application to work with GeoJSON, but all logic is built around the distances of each marker to the others._
