@@ -519,7 +519,14 @@ Here is an "Example Trail" exported directly from Trailtuner:
           [
             -80.0472,
             40.45939,
-            2100.594970703125,
+            2100.594970,
+            0,
+            0
+          ],
+          [
+            -80.0472,
+            40.45967,
+            2101.59497,
             0,
             0
           ]
@@ -654,3 +661,7 @@ Here is an "Example Trail" exported directly from Trailtuner:
       },
       "type": "Feature"
     }], "type": "FeatureCollection"}
+
+The `Trail` folder now contains several `LineString` features, each with a sequential `"title": "Day #"`. Combining each days' `LineString` features would be the same as the `LineString` with `"title": "Full Route"`.
+
+You will also notice some additional coordinates generated in the output of index [3] and [4] of `coordinates[]`. A number representing `distance in kilometers` from an arbitrary starting trailhead (i.e. distance = 0) is stored in index `[3]`. Sometimes, that number needs to be `adjusted distance in kilometers` whenever a loop route wraps around the arbitrary starting trailhead. These numbers are only relevant to the Trailtuner application and are only used in generating the 2D elevation chart.
