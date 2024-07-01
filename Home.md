@@ -1,4 +1,4 @@
-# Design information:
+# General
 
 * This is a vanilla Javascript, HTML, and CSS project
 * It is served from `index.html` and there are several `*.js` files
