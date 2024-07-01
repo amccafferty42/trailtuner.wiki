@@ -12,6 +12,10 @@ A `route` is the resulting output made by running a route generation algorithm o
 
 # Trail
 
+A `trail` is a data structure representing an entire trail.
+
+## Format
+
 A trail is represented in GeoJSON format as:
 1. `FeatureCollection` including:
 2. `Trail`, `Trailheads`, and `Campsites` folders
