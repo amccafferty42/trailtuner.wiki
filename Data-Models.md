@@ -1,6 +1,6 @@
-[GeoJSON](https://geojson.org/) is the data structures this application uses as both an input and output.
+The most important data models used by Trailtuner for input and output are in [GeoJSON](https://geojson.org/) format. There is one other non-typed model within the source code that borrows the same `Feature` objects found in a GeoJSON, along with some additional attributes. However, if you understand the basics of how a GeoJSON is structured, it should be fairly easy to understand all of the objects in this application.
 
-_Note: in hindsight, this project should have been written in TypeScript, but uses type-less JavaScript instead._
+_Note: in hindsight, this project should have been written in TypeScript, but uses type-less JavaScript instead. Oh well._
 
 # Overview
 
