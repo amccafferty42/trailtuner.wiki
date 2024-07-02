@@ -755,6 +755,4 @@ This representation of a `route` includes more metadata than is necessary to exp
 
 `start` and `end` `Point` features of each day are pieced together with the segmented `LineString` features derived from the `trail` to form the `route` when it is exported.
 
-_Fun Fact: this application was originally created using generic objects with only a relative distance field, coordinates did not even exist. However, I realized that relative distances could be determined from actual GPS coordinates whenever the trail is first loaded. I retro-fitted the application to work with GeoJSON, but all logic is built around the distance of one point to another._
-
-Refer to the Route Generation page for documentation on how a route is generated.
+To understand how the `start` and `end` of each day of the route are determined in the first place, refer to the Route Generation page.
