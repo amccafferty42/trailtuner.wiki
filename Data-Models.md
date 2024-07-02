@@ -751,7 +751,7 @@ This representation of a `route` includes more metadata than is necessary to exp
 
 `prev_site` and `next_site` are references to the sites that fall just before and just after the `end` site, respectively. The pointers are there to allow the user to easily switch the preferred campsite of each day.
 
-`distance`, and some other metadata like `elevation`, is stored in the `properties{}` of each `Point` feature. Trailtuner uses the relative distances in kilometers of all the `Point` features to generate a `route`, _not_ the coordinates. _Relative distance_ simply means that one trailhead is selected as a starting point (i.e. `distance: 0`), and all other trailheads/campsites are some distance in kilometers away from it (i.e. `distance: 10`).
+`distance`, and some other metadata like `elevation`, is stored in the `properties{}` of each `Point` feature. Trailtuner uses the relative distances in kilometers of all the `Point` features to generate a `route`, _not_ the coordinates. _Relative distance_ simply means that one trailhead is selected as a starting point (i.e. `distance: 0`), and all other trailheads/campsites are some distance in kilometers away from it (i.e. `distance: 10`). Notice that this data is not included in the input `trail`. All distances and changes in elevation are calculated when the application is loaded.
 
 `start` and `end` `Point` features of each day are pieced together with the segmented `LineString` features derived from the `trail` to form the `route` when it is exported.
 
