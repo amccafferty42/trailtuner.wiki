@@ -747,7 +747,13 @@ Here is an "Example Day" of a `route[]`:
 
 This representation of a `route` includes more metadata than is necessary to export into the final GeoJSON `route`. Notice how there is no reference to any `LineString` features. This is because the specific coordinates of each days' path are not necessary for calculation at all! The original `LineString` for the full trail eventually needs to be split up into day-by-day sections and appended to the GeoJSON `route`, but this is irrelevant for generating a route candidate (it is only used to display the route segment on the map and chart). 
 
+`length`, `elevationGain`, and `elevationLoss` are related to the daily distance/elevation covered for each day. This information is only used to help the user plan the route and is not stored in the exported GeoJSON. This also includes the `date` of each day.
+
+`prev_site` and `next_site` are references to the sites that fall just before and just after the `end` site, respectively. The pointers are there to allow the user to easily switch the preferred campsite of each day.
+
 `distance`, and some other metadata like `elevation`, is stored in the `properties{}` of each `Point` feature. Trailtuner uses the relative distances in kilometers of all the `Point` features to generate a `route`, _not_ the coordinates. _Relative distance_ simply means that one trailhead is selected as a starting point (i.e. `distance: 0`), and all other trailheads/campsites are some distance in kilometers away from it (i.e. `distance: 10`).
+
+`start` and `end` `Point` features of each day are pieced together with the segmented `LineString` features derived from the `trail` to form the `route` when it is exported.
 
 _Fun Fact: this application was originally created using generic objects with only a relative distance field, coordinates did not even exist. However, I realized that relative distances could be determined from actual GPS coordinates whenever the trail is first loaded. I retro-fitted the application to work with GeoJSON, but all logic is built around the distance of one point to another._
 
